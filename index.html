@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- google fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- font awesome cdnjs link -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <title>Alpha Clash Game</title>
+        <link rel="stylesheet" href="./public/output.css" />
+    </head>
+    <body
+        class="min-h-screen flex justify-center items-center text-center bg-[url(/images/background.png)] bg-no-repeat bg-center bg-contain bg-[#010313]"
+    >
+        <!-- home section -->
+        <div id="home-section" class="flex flex-col gap-y-6 text-white">
+            <h1 class="uppercase text-6xl font-bold">Alphabet Clash</h1>
+            <p>Unleash your keyboard Kung Fu : Press 'Enter' to Play</p>
+            <button onclick="playNow()" class="btn w-32 mx-auto">
+                Play Now
+            </button>
+        </div>
+        <!-- playground start -->
+
+        <div id="play-ground" class="flex flex-col gap-6 hidden">
+            <!-- display section -->
+            <div
+                id="screen-part"
+                class="w-[600px] h-[200px] bg-gray-500 opacity-60 border-8 rounded-xl"
+            >
+                <p
+                    class="bg-black text-white text-xs py-1 rounded-b-md w-64 mx-auto opacity-100"
+                >
+                    Don't watch keyboard while playing...
+                </p>
+                <p
+                    id="show-alpha"
+                    class="min-h-3/4 flex justify-center items-center text-8xl font-bold text-[#010313] uppercase"
+                >
+                    Y
+                </p>
+            </div>
+
+            <!-- start keyboard part -->
+            <div id="keyboard-part">
+                <div class="my-1 flex w-full justify-center gap-1">
+                    <kbd id="q" class="kbd">q</kbd>
+                    <kbd id="w" class="kbd">w</kbd>
+                    <kbd id="e" class="kbd">e</kbd>
+                    <kbd id="r" class="kbd">r</kbd>
+                    <kbd id="t" class="kbd">t</kbd>
+                    <kbd id="y" class="kbd">y</kbd>
+                    <kbd id="u" class="kbd">u</kbd>
+                    <kbd id="i" class="kbd">i</kbd>
+                    <kbd id="o" class="kbd">o</kbd>
+                    <kbd id="p" class="kbd">p</kbd>
+                </div>
+                <div class="my-1 flex w-full justify-center gap-1">
+                    <kbd id="a" class="kbd">a</kbd>
+                    <kbd id="s" class="kbd">s</kbd>
+                    <kbd id="d" class="kbd">d</kbd>
+                    <kbd id="f" class="kbd">f</kbd>
+                    <kbd id="g" class="kbd">g</kbd>
+                    <kbd id="h" class="kbd">h</kbd>
+                    <kbd id="j" class="kbd">j</kbd>
+                    <kbd id="k" class="kbd">k</kbd>
+                    <kbd id="l" class="kbd">l</kbd>
+                </div>
+                <div class="my-1 flex w-full justify-center gap-1">
+                    <kbd id="z" class="kbd">z</kbd>
+                    <kbd id="x" class="kbd">x</kbd>
+                    <kbd id="c" class="kbd">c</kbd>
+                    <kbd id="v" class="kbd">v</kbd>
+                    <kbd id="b" class="kbd">b</kbd>
+                    <kbd id="n" class="kbd">n</kbd>
+                    <kbd id="m" class="kbd">m</kbd>
+                    <kbd id="/" class="kbd">/</kbd>
+                </div>
+            </div>
+
+            <!-- life part start -->
+            <div class="flex flex-row justify-between items-center">
+                <button class="btn rounded-full">
+                    Life
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="current-life">5</span>
+                </button>
+                <button class="btn rounded-full">
+                    Score
+                    <i class="fa-solid fa-dollar-sign"></i>
+                    <span id="current-score">0</span>
+                </button>
+            </div>
+        </div>
+        <!-- playground end -->
+        <!-- final score section -->
+        <div
+            id="final-score"
+            class="border-2 rounded-lg text-white bg-[#5422a8] p-6 opacity-100 flex flex-col gap-4 hidden"
+        >
+            <h1 class="text-4xl font-bold">Score: <span id="updated-final-score">14</span></h1>
+            <button onclick="playNow()" class="btn w-32 mx-auto">Play again</button>
+            <p>Practice will make you legend</p>
+        </div>
+
+        <!-- scrips section -->
+        <script src="./js/utility.js"></script>
+        <script src="./js/play.js"></script>
+    </body>
+</html>
